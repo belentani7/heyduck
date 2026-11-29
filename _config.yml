@@ -1,0 +1,7 @@
+# GitHub Pages builds the site from the repository root.
+# Archived projects contain unrelated Astro front matter.
+exclude:
+  - legacy/
+  - node_modules/
+  - scripts/
+  - tests/

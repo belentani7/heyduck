@@ -10,7 +10,7 @@ Part of the belentani7 ecosystem.
 ## Getting started
 
 ```bash
-git clone https://github.com/belentani7/duck-studio-delivery.git
+git clone https://github.com/belentani7/duck-studio-delivery
 ```
 
 ```bash

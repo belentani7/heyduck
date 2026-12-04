@@ -53,7 +53,7 @@ Quick setup — if you’ve done this kind of thing before
 
 or	
 
-https://github.com/belentani7/fashion-stylist-ai.git
+https://github.com/belentani7/fashion-stylist-ai
 
 Get started by creating a new file or uploading an existing file. We recommend every repository include a README, LICENSE, and .gitignore.
 
@@ -71,13 +71,13 @@ git commit -m "first commit"
 
 git branch -M duck
 
-git remote add origin https://github.com/belentani7/fashion-stylist-ai.git
+git remote add origin https://github.com/belentani7/fashion-stylist-ai
 
 git push -u origin duck
 
 …or push an existing repository from the command line
 
-git remote add origin https://github.com/belentani7/fashion-stylist-ai.git
+git remote add origin https://github.com/belentani7/fashion-stylist-ai
 
 git branch -M duck
 

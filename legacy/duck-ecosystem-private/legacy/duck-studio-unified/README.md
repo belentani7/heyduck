@@ -10,7 +10,7 @@ Duck Studio Unified — plataforma artística, portal de clientes y operação s
 ## Getting started
 
 ```bash
-git clone https://github.com/belentani7/duck-studio-unified.git
+git clone https://github.com/belentani7/duck-studio-unified
 ```
 
 ```bash

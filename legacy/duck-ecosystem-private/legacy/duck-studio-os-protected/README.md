@@ -9,7 +9,7 @@ Part of the belentani7 ecosystem.
 ## Getting started
 
 ```bash
-git clone https://github.com/belentani7/duck-studio-os-protected.git
+git clone https://github.com/belentani7/duck-studio-os-protected
 ```
 
 ---

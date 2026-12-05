@@ -1,0 +1,5 @@
+# GitHub Pages serves the static site at the repository root.
+# Historical source snapshots under legacy/ are not part of the published site
+# and contain files that are not valid Jekyll front matter.
+exclude:
+  - legacy

@@ -5,11 +5,20 @@ THIS SOFTWARE AND ALL ASSOCIATED SOURCE CODE, DOCUMENTATION, DESIGNS, DATA,
 MODELS AND ASSETS (THE "WORK") ARE THE EXCLUSIVE PROPERTY OF THE COPYRIGHT
 HOLDER.
 
-NO LICENSE IS GRANTED, except the limited permission in Section 0. Access to
-this repository does not confer any right whatsoever, whether express or
-implied, including by estoppel, exhaustion or implication.
+NO LICENSE TO THE SOURCE CODE IS GRANTED by access to this repository.
+The limited permissions for ordinary website use and authorized testing in
+Section 0 apply only to the official website. All other rights are reserved,
+subject to applicable mandatory law and valid previously granted rights.
 
-0. LIMITED TEST PERMISSION
+0. LIMITED WEBSITE USE AND TEST PERMISSION
+   Visitors may use the publicly offered functions of the official heyduck
+   website for their intended purpose, through its normal user interface,
+   free of charge where indicated. This personal, non-exclusive permission
+   includes only the technical operations necessary for ordinary browser use;
+   it grants no right to obtain, reuse, redistribute or deploy source code
+   separately from the service. Additional restricted testing requires written
+   authorization as specified below.
+
    The copyright holder may grant, in writing and to named persons only, a
    personal, non-exclusive, non-transferable, revocable permission to run and
    test the Work solely on the heyduck website operated by the copyright holder
@@ -20,7 +29,9 @@ implied, including by estoppel, exhaustion or implication.
    website. Everything not expressly permitted is reserved.
 
 1. PROHIBITED USES
-   You may NOT, without a prior written license signed by the copyright holder:
+   Except for the limited permissions in Section 0 and rights that cannot be
+   restricted under applicable law, you may NOT, without prior written
+   authorization from the copyright holder:
    a. use, run, host, publish or commercially exploit the Work, in whole or in
       part, for any purpose;
    b. copy, download, mirror, scrape or clone the Work, including through
@@ -45,7 +56,9 @@ implied, including by estoppel, exhaustion or implication.
 
 3. THIRD-PARTY COMPONENTS
    Dependencies fetched from public package registries remain under their own
-   licenses. This license covers only the original code of the Work.
+   licenses. This license covers only original material owned by the copyright
+   holder; it does not revoke valid rights previously granted or override
+   third-party license terms.
 
 4. NO WARRANTY
    THE WORK IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
@@ -65,5 +78,5 @@ implied, including by estoppel, exhaustion or implication.
    takedown notices with any hosting provider that serves an unauthorized copy.
 
 7. LICENSING ENQUIRIES
-   Written licensing requests: belentani7 (GitHub) — a separate commercial
+   Written licensing requests: belentani7studio@proton.me — a separate commercial
    agreement is required and is granted only by explicit signed contract.

@@ -1,9 +1,7 @@
 # heyduck
 
 <p>
-  <img src="https://github.com/belentani7/heyduck/actions/workflows/ci.yml/badge.svg" alt="CI">
-  <img src="https://github.com/belentani7/heyduck/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
-  <img src="https://img.shields.io/badge/licencia-MIT-2bb673" alt="Licencia MIT">
+  <img src="https://img.shields.io/badge/licencia-propietaria-lightgrey" alt="Licencia propietaria">
   <img src="https://img.shields.io/badge/dependencias-0-2bb673" alt="Cero dependencias">
 </p>
 
@@ -13,7 +11,7 @@ framework, sin paso de build y **sin ninguna dependencia en tiempo de
 ejecución**.
 
 - **Producción:** <https://heyduck.vercel.app/>
-- **Código:** <https://github.com/belentani7/heyduck>
+- **Código:** propiedad de Pedro Belentani; uso exclusivo en la plataforma.
 - **Ficha de producto:** [`plataforma/FICHA.md`](plataforma/FICHA.md) — identidad, oferta y límites comerciales.
 
 ## Qué hace de verdad
@@ -151,7 +149,7 @@ Vercel sirve la rama `main`. Reglas relevantes:
 
 ## Licencia
 
-Código bajo licencia **MIT** (ver [`LICENSE`](LICENSE), copyright Pedro
+Código bajo **licencia propietaria** de uso exclusivo en la plataforma de heyduck (ver [`LICENSE`](LICENSE), copyright Pedro
 Belentani, 2026). Las grabaciones, portadas, fotografías, logotipos, nombres de
 artistas y marcas conservan sus derechos propios: la licencia del código **no**
 concede derechos de explotación sobre esos activos. Ver
@@ -163,5 +161,4 @@ concede derechos de explotación sobre esos activos. Ver
 |---|---|
 | Autor | Belentani / NOIACORE |
 | Contacto | [belentani7studio@proton.me](mailto:belentani7studio@proton.me) |
-| Código | <https://github.com/belentani7/heyduck> |
 | Demo | <https://heyduck.vercel.app/> |

@@ -3,11 +3,11 @@
 ## Estado actual
 
 **No hay pasarela conectada.** No se acepta dinero en línea desde esta página y no se pide
-ningún dato bancario. El botón de la landing abre una solicitud en el repositorio.
+ningún dato bancario. El botón de la landing abre un correo a belentani7studio@proton.me.
 
 ## Cómo se cobraría el primer cliente
 
-1. Solicitud por el issue del repositorio (o correo directo si ya hay relación).
+1. Solicitud por correo a belentani7studio@proton.me.
 2. Propuesta escrita con alcance, plazo y precio cerrado.
 3. Factura con IVA y pago por transferencia, o enlace de pago de Stripe si se da de alta.
 4. Entrega y aceptación; garantía de 14 días desde la entrega.

@@ -4,7 +4,7 @@
   "descripcion": "Sitio estático de portfolio y estación de audio en el navegador.",
   "medido": {
     "paginas_html": 16,
-    "modulos_js": 9,
+    "modulos_js": 16,
     "hojas_css": 10,
     "archivos_de_imagen": 203,
     "pruebas_node": 43,
@@ -12,5 +12,5 @@
     "megabytes_desplegables": 4.2,
     "paginas_publicas": 10
   },
-  "generado": "2026-11-25T06:24:48.430Z"
+  "generado": "2027-01-02T06:17:39.761Z"
 }

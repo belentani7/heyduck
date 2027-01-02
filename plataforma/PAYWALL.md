@@ -6,7 +6,7 @@ Ninguna capacidad del nÃºcleo se reserva a un plan de pago. El producto base s
 ## QuÃ© se paga
 | Concepto | Â¿Se cobra? | QuÃ© incluye |
 |----------|------------|-------------|
-| Uso base | No | CÃ³digo abierto, uso gratuito |
+| Uso base | No | Uso exclusivo en la plataforma, uso gratuito |
 | Soporte | SÃ­ | Asistencia prioritaria, SLA |
 | Gestionado | SÃ­ | Despliegue y mantenimiento |
 | ConsultorÃ­a | SÃ­ | IntegraciÃ³n y personalizaciÃ³n |

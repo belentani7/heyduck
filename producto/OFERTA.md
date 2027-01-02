@@ -1,14 +1,14 @@
 # Oferta — DUCK
 
 > Documento comercial en estado **propuesta**. El precio es una hipótesis de salida, no una
-> cifra validada con clientes. Todo lo que se afirma del producto está medido en el repositorio.
+> cifra validada con clientes. Todo lo que se afirma del producto está medido sobre el sitio publicado.
 
 ## Qué se vende
 
 **Mezcla y master de un tema, dos revisiones incluidas**, aplicado a sitio de estudio de producción musical.
 
 No se vende el acceso al contenido ni al código: se vende el trabajo de ponerlo a funcionar en
-un caso concreto. Lo que ya es abierto sigue siéndolo.
+un caso concreto. 
 
 ## A quién
 
@@ -29,13 +29,13 @@ Si en los primeros 14 días el resultado no se corresponde con lo descrito aquí
 
 | Objeción | Respuesta |
 |---|---|
-| «Ya lo puedo hacer yo con el repositorio» | Cierto: el repositorio es abierto. Se paga el tiempo de puesta en marcha, la adaptación y la garantía de que funciona en tu caso. |
+| «Ya lo puedo hacer yo por mi cuenta» | El código es de uso exclusivo en la plataforma y no se distribuye. Se paga el tiempo de puesta en marcha, la adaptación y la garantía de que funciona en tu caso. |
 | «No tengo presupuesto» | Hay una fase gratuita: todo el sitio. Se puede empezar por ahí sin pagar nada. |
-| «¿Y si no funciona?» | Se devuelve el importe en 14 días. La prueba de que funciona está en `DEMO.md` y en el propio repositorio. |
+| «¿Y si no funciona?» | Se devuelve el importe en 14 días. La prueba de que funciona está en `DEMO.md` y en el sitio publicado. |
 
 ## Prueba
 
-241 archivos, 3114 líneas, 8 páginas HTML y 3 archivos de prueba medidos en el repositorio el 2026-11-10.
+241 archivos, 3114 líneas, 8 páginas HTML y 3 archivos de prueba medidos sobre el sitio publicado el 2026-11-10.
 
 ## Límite declarado
 

@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "private": true,
   "description": "Sitio estático de heyduck. Sin dependencias en tiempo de ejecución; estas solo existen para probar el DOM en CI.",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "gates": "node .github/scripts/check-links.mjs && node scripts/audit-html.mjs --strict && node scripts/audit-config.mjs && node scripts/verify-discovery.mjs",

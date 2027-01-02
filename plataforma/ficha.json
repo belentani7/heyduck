@@ -1,7 +1,7 @@
 {
   "esquema": "repo-forge/ficha/1",
   "nombre": "heyduck",
-  "remoto": "https://github.com/belentani7/heyduck",
+  "remoto": "privado: uso exclusivo en la plataforma de heyduck",
   "arquetipo": "web-static",
   "stack": "JavaScript",
   "modelo": "sitio de estudio de producción musical",

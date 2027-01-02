@@ -2,19 +2,19 @@
 
 ## Qué se ofrece
 
-heyduck es un producto abierto y gratuito. Los clientes pueden contratar por separado asistencia técnica, operación gestionada o consultoría.
+heyduck es un producto gratuito de uso exclusivo en su plataforma. Los clientes pueden contratar por separado asistencia técnica, operación gestionada o consultoría.
 
 ## Para quién
 
 - Personas y equipos que usan heyduck y quieren asistencia prioritaria.
 - Equipos que prefieren delegar el despliegue y mantenimiento de su instalación.
-- Clientes que necesitan integrar o adaptar el producto.
+- Clientes que necesitan asistencia para operar el producto.
 
 ## Planes y precios
 
 | Plan | Precio publicado | Incluye |
 |---|---:|---|
-| Base | Gratis | Código abierto bajo licencia MIT y uso sin funciones bloqueadas. |
+| Base | Gratis | Uso en la plataforma heyduck bajo licencia propietaria (ver `LICENSE`) sin funciones bloqueadas. |
 | Soporte | 89 €/mes | Asistencia prioritaria. Canal, alcance y SLA se acuerdan por escrito antes de contratar. |
 | Gestionado | 149 €/mes | Despliegue y mantenimiento. Entorno, responsabilidades y alcance se acuerdan por escrito. |
 | Consultoría | 89 €/hora | Integración y personalización por horas acordadas. |
@@ -30,7 +30,7 @@ La web no procesa pagos con tarjeta ni recopila datos financieros. No hay pasare
 
 ## Principios
 
-- El producto base continúa siendo gratuito y abierto.
+- El producto base continúa siendo gratuito y de uso exclusivo en la plataforma.
 - Ninguna capacidad del núcleo se reserva a un plan de pago.
 - Los servicios son opcionales y se confirman por escrito antes de iniciar.
-- El código se distribuye bajo MIT; la licencia no concede derechos sobre música, imágenes u otros activos de terceros.
+- El código se usa bajo licencia propietaria (ver `LICENSE`); la licencia no concede derechos sobre música, imágenes u otros activos de terceros.

@@ -2,7 +2,7 @@
 
 ## Producto
 
-heyduck es un producto web estático, de código abierto y uso gratuito. Equipos que quieran asistencia pueden contratar servicios opcionales sin perder acceso al núcleo.
+heyduck es un producto web estático, de uso exclusivo en la plataforma y uso gratuito. Equipos que quieran asistencia pueden contratar servicios opcionales sin perder acceso al núcleo.
 
 ## Propuesta de valor
 
@@ -24,4 +24,4 @@ Solicita el plan desde [heyduck.vercel.app/producto](https://heyduck.vercel.app/
 - Sin paywall en el producto base.
 - Sin datos de tarjeta en la web.
 - Precios públicos en EUR.
-- Código del repositorio bajo licencia MIT; los activos de terceros conservan sus propios derechos.
+- Código del repositorio bajo licencia propietaria (`LICENSE`); los activos de terceros conservan sus propios derechos.

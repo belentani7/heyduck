@@ -5,7 +5,7 @@
 
 | Componente | Licencia | Fuente |
 |---|---|---|
-| Código propio de `heyduck` | MIT | `LICENSE` |
+| Código propio de `heyduck` | Propietaria (uso exclusivo en la plataforma de heyduck; sin derechos de redistribución) | `LICENSE` |
 | Fuentes tipográficas | las de su proveedor; no se redistribuyen archivos | — |
 | Activos gráficos del repositorio | a confirmar por el propietario | `assets/` |
 

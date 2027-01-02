@@ -5,9 +5,19 @@ THIS SOFTWARE AND ALL ASSOCIATED SOURCE CODE, DOCUMENTATION, DESIGNS, DATA,
 MODELS AND ASSETS (THE "WORK") ARE THE EXCLUSIVE PROPERTY OF THE COPYRIGHT
 HOLDER.
 
-NO LICENSE IS GRANTED. Access to this repository does not confer any right
-whatsoever, whether express or implied, including by estoppel, exhaustion or
-implication.
+NO LICENSE IS GRANTED, except the limited permission in Section 0. Access to
+this repository does not confer any right whatsoever, whether express or
+implied, including by estoppel, exhaustion or implication.
+
+0. LIMITED TEST PERMISSION
+   The copyright holder may grant, in writing and to named persons only, a
+   personal, non-exclusive, non-transferable, revocable permission to run and
+   test the Work solely on the heyduck website operated by the copyright holder
+   (currently https://heyduck.vercel.app/). This permission does not extend to
+   copying, downloading, distributing, sublicensing, modifying for any third
+   party, or any use outside that website. Notwithstanding Section 1(e), the
+   copyright holder may deploy the Work on the hosting platform used for that
+   website. Everything not expressly permitted is reserved.
 
 1. PROHIBITED USES
    You may NOT, without a prior written license signed by the copyright holder:

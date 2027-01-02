@@ -21,8 +21,7 @@ Mezcla y master de un tema, dos revisiones incluidas. Con el trabajo ya hecho y 
 
 ## Quién está detrás
 
-Pedro Belentani. El repositorio, su historial y su auditoría están abiertos:
-`https://github.com/belentani7/heyduck`.
+Pedro Belentani. El código es de uso exclusivo en la plataforma.
 
 ## Siguiente paso
 

@@ -13,7 +13,18 @@
  *   - imágenes sin `alt` o sin dimensiones intrínsecas (CLS);
  *   - controles de formulario sin etiqueta accesible;
  *   - clases usadas en el HTML sin ninguna regla CSS en la página;
- *   - saltos en la jerarquía de encabezados.
+ *   - saltos en la jerarquía de encabezados;
+ *   - cabecera incompleta: sin `rel=manifest`, sin `og:image`, sin `twitter:card`
+ *     o con el bloque `og:` duplicado por una fusión (defectos presentes en el
+ *     sitio publicado hasta 2027-01-02);
+ *   - `og:image` relativa (los crawlers la ignoran) y `og:url` que no coincide
+ *     con `canonical`;
+ *   - favicon `data:` distinto del archivo de marca, o icono/manifest que no
+ *     resuelve a un archivo del despliegue;
+ *   - `theme-color` que contradice el `--bg` de la propia página (banda de color
+ *     visible en la barra del navegador móvil);
+ *   - `<title>` repetido entre páginas y `canonical` repartido en varios
+ *     dominios dentro de la superficie desplegada.
  *
  * Uso:
  *   node scripts/audit-html.mjs            # informa y falla si hay errores
@@ -158,7 +169,7 @@ function count(html, pattern) {
  * Audita un documento. Devuelve un array de hallazgos
  * `{ file, severity, rule, message }`.
  */
-export function auditPage(file, html, cssText) {
+export function auditPage(file, html, cssText, root = ".") {
   const findings = [];
   const body = bodyOf(html);
 
@@ -190,6 +201,60 @@ export function auditPage(file, html, cssText) {
   ]) {
     const found = count(html, pattern);
     if (found > 1) report("error", rule, found + " × " + label + " (debe ser único)");
+  }
+
+  // --- Contrato de cabecera: identidad, PWA y tarjetas sociales ---
+  // Motivo: hasta 2027-01-02 cinco páginas no declaraban `rel=manifest`, siete
+  // no tenían `og:image`, tres servían un favicon `data:` distinto del de marca,
+  // `theme-color` contradecía el `--bg` real (banda de color visible en móvil)
+  // y las páginas de `magic/` duplicaban todo el bloque `og:` al fusionar ramas.
+  const canonicalHref = (html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i) || [])[1] || "";
+  for (const [rule, pattern, label] of [
+    ["og:title", /<meta\s+property=["']og:title["']/gi, "og:title"],
+    ["og:type", /<meta\s+property=["']og:type["']/gi, "og:type"],
+    ["og:url", /<meta\s+property=["']og:url["']/gi, "og:url"],
+    ["og:image", /<meta\s+property=["']og:image["']/gi, "og:image"],
+    ["twitter:card", /<meta\s+name=["']twitter:card["']/gi, "twitter:card"],
+    ["theme-color", /<meta\s+name=["']theme-color["']/gi, "theme-color"],
+    ["apple-touch-icon", /<link\s+rel=["']apple-touch-icon["']/gi, "apple-touch-icon"],
+    ["manifest", /<link\s+rel=["']manifest["']/gi, "link manifest"]
+  ]) {
+    const found = count(html, pattern);
+    if (found === 0) report("error", "head-" + rule, "falta " + label + " en <head>");
+    if (found > 1) report("error", "head-" + rule, found + " × " + label + " (debe ser único)");
+  }
+
+  const ogImage = (html.match(/<meta\s+property=["']og:image["']\s+content=["']([^"']*)["']/i) || [])[1] || "";
+  if (ogImage && !/^https:\/\//i.test(ogImage)) {
+    report("error", "og-image-absoluta", 'og:image debe ser una URL absoluta con protocolo, es "' + ogImage + '"');
+  }
+  const ogUrl = (html.match(/<meta\s+property=["']og:url["']\s+content=["']([^"']*)["']/i) || [])[1] || "";
+  if (ogUrl && canonicalHref && ogUrl !== canonicalHref) {
+    report("error", "og-url-canonical", "og:url (" + ogUrl + ") no coincide con canonical (" + canonicalHref + ")");
+  }
+
+  const pageDir = join(root, dirname(file));
+  for (const [rule, rel] of [
+    ["icon", /<link\s+rel=["']icon["'][^>]*href=["']([^"']+)["']/i],
+    ["apple-touch-icon", /<link\s+rel=["']apple-touch-icon["'][^>]*href=["']([^"']+)["']/i],
+    ["manifest", /<link\s+rel=["']manifest["'][^>]*href=["']([^"']+)["']/i]
+  ]) {
+    const href = (html.match(rel) || [])[1] || "";
+    if (!href) continue;
+    if (href.startsWith("data:")) {
+      report("error", "favicon-inline", "el icono de " + rule + " usa un data: URI en lugar del archivo de marca");
+      continue;
+    }
+    if (/^https?:/i.test(href) || href.startsWith("/")) continue;
+    if (!existsSync(resolve(pageDir, href.split("?")[0]))) {
+      report("error", "head-" + rule, "el recurso referenciado no existe: " + href);
+    }
+  }
+
+  const declaredTheme = (html.match(/<meta\s+name=["']theme-color["']\s+content=["'](#[0-9a-fA-F]{3,8})["']/i) || [])[1];
+  const fondo = (html.match(/--bg\s*:\s*(#[0-9a-fA-F]{3,6})/) || cssText.match(/--bg\s*:\s*(#[0-9a-fA-F]{3,6})/) || [])[1];
+  if (declaredTheme && fondo && declaredTheme.toLowerCase() !== fondo.toLowerCase()) {
+    report("warning", "theme-color-fondo", "theme-color " + declaredTheme + " no coincide con el fondo --bg " + fondo);
   }
 
   // --- ids (se recogen antes para validar saltos sin regex dinámica) ---
@@ -361,10 +426,53 @@ export function auditLinks(file, html, root) {
 
 export function auditRepository(root) {
   const findings = [];
+  const titles = new Map();
+  const origins = new Map();
   for (const file of collectPages(root)) {
     const html = readFileSync(join(root, file), "utf8");
-    findings.push(...auditPage(file, html, cssOf(file, html, root)));
+    findings.push(...auditPage(file, html, cssOf(file, html, root), root));
     findings.push(...auditLinks(file, html, root));
+
+    const title = (html.match(/<title>([^<]*)<\/title>/i) || [])[1];
+    if (title) titles.set(title, (titles.get(title) || []).concat(file));
+    const canonical = (html.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i) || [])[1] || "";
+    if (canonical) {
+      try {
+        const origin = new URL(canonical).origin;
+        origins.set(origin, (origins.get(origin) || []).concat(file));
+      } catch {
+        findings.push({ file, severity: "error", rule: "canonical-url", message: "canonical no es una URL absoluta válida" });
+      }
+    }
+  }
+  // Un `<title>` repetido hace que pestañas y resultados de búsqueda sean indistinguibles.
+  for (const [title, files] of titles) {
+    if (files.length > 1) {
+      findings.push({ file: files.join(", "), severity: "error", rule: "title-duplicado", message: 'el título "' + title + '" se repite en ' + files.length + " páginas" });
+    }
+  }
+  // Dos hosts canónicos distintos reparten la autoridad de indexación entre dominios.
+  // Solo se compara la superficie que de verdad se despliega: `.vercelignore` deja
+  // fuera `site/`, `producto/` y `plataforma/`, y esas páginas pueden pertenecer a
+  // otro host por diseño (p. ej. `site/index.html` apunta a www.belentani.es/music).
+  const excludedRoots = new Set(
+    (existsSync(join(root, ".vercelignore"))
+      ? readFileSync(join(root, ".vercelignore"), "utf8").split(/\r?\n/)
+      : []
+    )
+      .map((line) => line.trim())
+      .filter((line) => line.endsWith("/") && !line.startsWith("#") && !line.startsWith("!"))
+      .map((line) => line.replace(/^\//, "").split("/")[0])
+  );
+  const publicadosPorOrigen = new Map();
+  for (const [origin, files] of origins) {
+    const publicados = files.filter((file) => !excludedRoots.has(file.split("/")[0]));
+    if (publicados.length) publicadosPorOrigen.set(origin, publicados);
+  }
+  if (publicadosPorOrigen.size > 1) {
+    for (const [origin, files] of publicadosPorOrigen) {
+      findings.push({ file: files.join(", "), severity: "error", rule: "canonical-origen", message: "canonical apunta a " + origin + ", y las páginas desplegadas no comparten un único dominio" });
+    }
   }
   return findings;
 }

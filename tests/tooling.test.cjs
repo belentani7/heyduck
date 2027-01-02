@@ -112,16 +112,86 @@ test("bodyOf elimina script y estilo incluso con cierres irregulares", async () 
 test("audit-html acepta un documento correcto y señala clases sin CSS", async () => {
   const { auditPage } = await import("../scripts/audit-html.mjs");
   const good = `<!doctype html><html lang="es"><head><title>ok</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1"></head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0a09">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="ok">
+    <meta property="og:url" content="https://heyduck.vercel.app/ok">
+    <meta property="og:image" content="https://heyduck.vercel.app/brand/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://heyduck.vercel.app/ok">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest"></head>
     <body><a class="skip" href="#contenido">saltar</a>
     <main id="contenido"><h1>Hola</h1>
     <label for="volumen">Volumen</label><input id="volumen" type="range">
     <img src="a.png" alt="algo" width="10" height="10">
     <canvas role="img" aria-label="espectro"></canvas>
     <p class="huerfana">texto</p></main></body></html>`;
-  const findings = auditPage("ok.html", good, ".skip{color:red}");
+  const findings = auditPage("ok.html", good, ".skip{color:red}", ROOT);
   assert.deepEqual(findings.filter((finding) => finding.severity === "error"), []);
   assert.ok(findings.some((finding) => finding.rule === "class-without-css"));
+});
+
+// Contrato de cabecera: defectos reales que convivieron con el sitio en verde.
+test("el contrato de cabecera detecta los fallos de identidad, PWA y tarjetas", async () => {
+  const { auditPage } = await import("../scripts/audit-html.mjs");
+  const head = `<!doctype html><html lang="es"><head><title>x</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0b0f">
+    <meta property="og:type" content="website">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://heyduck.vercel.app/otra-cosa">
+    <meta property="og:image" content="brand/og-image.svg">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3C/svg%3E">
+    <link rel="canonical" href="https://heyduck.vercel.app/x">
+    <style>:root{--bg:#0b0a09}</style></head>
+    <body><main><h1>a</h1></main></body></html>`;
+  const rules = auditPage("malo.html", head, "", ROOT).map((finding) => finding.rule);
+  for (const expected of [
+    "head-manifest", "head-apple-touch-icon", "head-twitter:card",
+    "favicon-inline", "og-image-absoluta", "og-url-canonical",
+    "theme-color-fondo"
+  ]) {
+    assert.ok(rules.includes(expected), `la auditoría no detectó ${expected} (vio: ${rules.join(", ")})`);
+  }
+  // `og:type` duplicado es el defecto que dejaron las fusiones de magic/*.html.
+  assert.ok(rules.filter((rule) => rule === "head-og:type").length === 1, "og:type duplicado debe reportarse una sola vez");
+});
+
+test("las páginas desplegadas comparten un único dominio canónico y títulos distintos", async () => {
+  const { auditRepository } = await import("../scripts/audit-html.mjs");
+  const dir = mkdtempSync(path.join(os.tmpdir(), "heyduck-head-"));
+  const page = (title, canonical) => `<!doctype html><html lang="es"><head><title>${title}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0a09">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="${title}">
+    <meta property="og:url" content="${canonical}">
+    <meta property="og:image" content="https://heyduck.vercel.app/brand/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="${canonical}">
+    <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="manifest" href="manifest.webmanifest"></head>
+    <body><main><h1>${title}</h1></main></body></html>`;
+  writeFileSync(path.join(dir, "a.html"), page("Repetido", "https://heyduck.vercel.app/a"));
+  writeFileSync(path.join(dir, "b.html"), page("Repetido", "https://otro.example/b"));
+  mkdirSync(path.join(dir, "assets"), { recursive: true });
+  writeFileSync(path.join(dir, "assets", "favicon.svg"), "<svg xmlns='http://www.w3.org/2000/svg'></svg>");
+  writeFileSync(path.join(dir, "apple-touch-icon.png"), "");
+  writeFileSync(path.join(dir, "manifest.webmanifest"), "{}");
+
+  const rules = auditRepository(dir).map((finding) => finding.rule);
+  assert.ok(rules.includes("title-duplicado"), "títulos iguales no se detectan");
+  assert.ok(rules.includes("canonical-origen"), "canonicals en dos dominios distintos no se detectan");
+
+  // Y lo contrario: en el árbol real del repositorio el contrato se cumple.
+  const hallazgos = auditRepository(ROOT).filter((finding) =>
+    ["title-duplicado", "canonical-origen"].includes(finding.rule)
+  );
+  assert.deepEqual(hallazgos, [], "el propio repositorio incumple el contrato: " + JSON.stringify(hallazgos));
 });
 
 test("los gates de la CI pasan en el árbol actual", () => {

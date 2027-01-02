@@ -1,5 +1,28 @@
-# GitHub Pages serves the static site at the repository root.
-# Historical source snapshots under legacy/ are not part of the published site
-# and contain files that are not valid Jekyll front matter.
+# GitHub Pages: publicar solamente las superficies del producto, no las
+# herramientas, documentación interna ni las exportaciones históricas.
 exclude:
   - legacy
+  - scripts
+  - tests
+  - docs
+  - data
+  - locales
+  - plataforma
+  - site
+  - producto
+  - magic/data
+  - magic/plataforma
+  - magic/tests
+  - magic/plugin.js
+  - "magic/*.md"
+  - "*.md"
+  - test_veracidad.js
+  - package.json
+  - package-lock.json
+  - Makefile
+  - pytest.ini
+  - vercel.json
+  - "**/*.map"
+  - node_modules
+  - ".env"
+  - ".env.*"

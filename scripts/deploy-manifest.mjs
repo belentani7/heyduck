@@ -83,6 +83,20 @@ CODE_OF_CONDUCT.md
 node_modules/
 data.js.map
 
+# Material interno que no pertenece a la interfaz pública
+README.md
+magic/README.md
+magic/BIBLIA.md
+magic/ai-instructions.md
+magic/lore.md
+magic/skill.md
+magic/plugin.js
+magic/data/
+magic/plataforma/
+magic/tests/
+test_veracidad.js
+**/*.map
+
 # Entorno local y secretos
 .vercel
 node_modules/

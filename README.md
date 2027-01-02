@@ -1,8 +1,6 @@
 # heyduck
 
 <p>
-  <img src="https://github.com/belentani7/heyduck/actions/workflows/ci.yml/badge.svg" alt="CI">
-  <img src="https://github.com/belentani7/heyduck/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
   <img src="https://img.shields.io/badge/licencia-propietaria-lightgrey" alt="Licencia propietaria">
   <img src="https://img.shields.io/badge/dependencias-0-2bb673" alt="Cero dependencias">
 </p>

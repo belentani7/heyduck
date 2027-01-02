@@ -13,7 +13,7 @@ Mezcla y master de un tema, dos revisiones incluidas. Con el trabajo ya hecho y 
 
 ## La prueba
 
-241 archivos, 3114 líneas, 8 páginas HTML y 3 archivos de prueba medidos en el repositorio el 2026-11-10.
+241 archivos, 3114 líneas, 8 páginas HTML y 3 archivos de prueba medidos sobre el sitio publicado el 2026-11-10.
 
 ## El precio
 
@@ -25,4 +25,4 @@ Pedro Belentani. El código es de uso exclusivo en la plataforma.
 
 ## Siguiente paso
 
-Abrir una solicitud en el repositorio con la palabra «propuesta» en el título.
+Escribir a belentani7studio@proton.me con la palabra «propuesta» en el asunto.

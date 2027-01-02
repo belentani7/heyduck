@@ -57,6 +57,22 @@ SECRET_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 STATUSES = frozenset(
     {"aplicable", "no_applicable", "implementado", "incompleto", "fallido", "verificado", "bloqueado"}
 )
+# Registros históricos: su contenido describe acciones ya ejecutadas. No se
+# reescriben (el historial es append-only) y no cuentan como declaraciones vigentes.
+HISTORICAL_RECORDS = {
+    "plataforma/cambios.json": "registro de cambios append-only",
+    "CAMBIOS.md": "registro de cambios append-only",
+    "AUDITORIA-ESTADO-Y-PLAN.md": "auditoría fechada 2026-11-03",
+}
+
+# Ficheros de terceros: su licencia MIT/GSAP es de su autor, no declaraciones
+# sobre el código propio. Cada entrada debe tener origen verificado en LICENSES.md.
+THIRD_PARTY_LICENSE_FILES = {
+    "LICENSES.md": "registro de licencias de terceros (verificado con npm/gsap.com)",
+    "js/lenis.min.js": "Lenis 1.3.25, MIT, © 2024 darkroom.engineering",
+    "js/lenis.css": "Lenis 1.3.25, MIT, © 2024 darkroom.engineering",
+}
+
 RELATION_TYPES = frozenset(
     {"OWNS", "IMPLEMENTS", "DEPENDS_ON", "CONSUMES", "VARIANT_OF", "ARCHIVES", "DEPLOYED_AS", "SUPERSEDES", "TESTS", "DOCUMENTS"}
 )
@@ -658,21 +674,35 @@ def p05_licenses(ctx: Context) -> Check:
     proprietary = "PROPRIETARY SOFTWARE LICENSE" in text.upper()
     declared = "PROPRIETARIA" if proprietary else ("MIT" if "MIT LICENSE" in text.upper() else "DESCONOCIDA")
     ev.append(evidence(ctx, "P05", "LICENSE", f"licencia declarada en raíz: {declared}"))
-    # Declaraciones incompatibles con la licencia efectiva de raíz.
-    claimants = (
-        "README.md", "LICENSES.md", "plataforma/FICHA.md", "plataforma/OFERTA.md",
-        "plataforma/ONEPAGER.md", "index.html", "package.json", "plataforma/cambios.json",
-    )
-    for rel in claimants:
-        path = ctx.root / rel
-        if not path.is_file():
+    # Declaraciones incompatibles con la licencia efectiva de raíz, en TODOS los
+    # ficheros de texto versionados. Excluidos: dependencias de terceros (sus
+    # licencias son suyas), legacy/ y el propio checker.
+    # Los registros históricos se clasifican aparte: describen acciones pasadas
+    # y no son declaraciones vigentes; se reportan como aviso, nunca se reescriben.
+    for rel in sorted(ctx.hashes):
+        if Path(rel).suffix.lower() not in TEXT_EXTENSIONS:
             continue
+        if rel.startswith(("legacy/", "node_modules/", "tests/")) or rel in (
+            "package-lock.json", "scripts/protocol_2027.py"
+        ) or rel.endswith(".min.js"):
+            continue
+        path = ctx.root / rel
+        if rel in THIRD_PARTY_LICENSE_FILES:
+            ev.append(evidence(ctx, "P05", rel, f"notas de terceros (no propias): {THIRD_PARTY_LICENSE_FILES[rel]}"))
+            continue
+        historical = HISTORICAL_RECORDS.get(rel)
         for number, line in enumerate(read_text(path).splitlines(), start=1):
-            if proprietary and re.search(r"\bMIT\b", line) and "package-lock" not in line:
-                findings.append(
-                    finding(ctx, "P05-conflict", "error", "P05", rel,
-                            f"Declara MIT mientras LICENSE es propietaria: {line.strip()[:140]}", line=number)
-                )
+            if proprietary and re.search(r"\bMIT\b", line):
+                if historical:
+                    findings.append(
+                        finding(ctx, "P05-historico", "aviso", "P05", rel,
+                                f"Referencia histórica ({historical}): {line.strip()[:120]}", line=number)
+                    )
+                else:
+                    findings.append(
+                        finding(ctx, "P05-conflict", "error", "P05", rel,
+                                f"Declara MIT mientras LICENSE es propietaria: {line.strip()[:140]}", line=number)
+                    )
             elif not proprietary and re.search(r"PROPRIETAR", line, re.I):
                 findings.append(
                     finding(ctx, "P05-conflict", "error", "P05", rel,

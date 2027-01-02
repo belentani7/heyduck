@@ -268,7 +268,7 @@ class FrontendAssetTests(unittest.TestCase):
                 external = [
                     url
                     for url in remote
-                    if not url.startswith(("https://github.com/belentani7", "https://heyduck.vercel.app", "https://www.belentani.es"))
+                    if not url.startswith(("https://heyduck.vercel.app", "https://www.belentani.es"))
                 ]
                 self.assertEqual(external, [], "recursos de terceros inesperados")
 

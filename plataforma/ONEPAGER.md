@@ -24,4 +24,4 @@ Solicita el plan desde [heyduck.vercel.app/producto](https://heyduck.vercel.app/
 - Sin paywall en el producto base.
 - Sin datos de tarjeta en la web.
 - Precios públicos en EUR.
-- Código del repositorio bajo licencia propietaria (`LICENSE`); los activos de terceros conservan sus propios derechos.
+- Código con licencia propietaria (`LICENSE`); los activos de terceros conservan sus propios derechos.

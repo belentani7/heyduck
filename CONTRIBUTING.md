@@ -1,6 +1,6 @@
 # Contribuir a heyduck
 
-Gracias por el interés. Este repositorio es un sitio estático: HTML, CSS y
+Este proyecto es propietario y no acepta contribuciones externas, forks ni copias. Las reglas siguientes son para el titular y para cualquier persona autorizada por escrito. Es un sitio estático: HTML, CSS y
 JavaScript sin framework, sin paso de build y sin dependencias en tiempo de
 ejecución. Esa restricción es deliberada y cualquier contribución debe
 respetarla.

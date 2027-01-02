@@ -3,7 +3,7 @@
 <!-- repo-forge:plataforma-recursos:inicio -->
 # Recursos — DUCK
 
-## Qué hay ya en el repositorio
+## Qué hay ya en el proyecto
 
 | Recurso | Tipo | Origen |
 |---|---|---|
@@ -24,7 +24,7 @@ Activos gráficos detectados: 199.
 | Ilustración de portada | `brand/og-image.svg` generado aquí; sustituible por encargo |
 | Iconos | `brand/logo.svg` como base; el resto, del set propio del ecosistema |
 | Botones y CTAs | Definidos en `PLATAFORMA.md`; texto en `brand/MARCA.md` |
-| Sonido o vídeo | Solo si el repositorio ya lo tiene; no se inventa material |
+| Sonido o vídeo | Solo si el proyecto ya lo tiene; no se inventa material |
 
 ## Botones canónicos
 

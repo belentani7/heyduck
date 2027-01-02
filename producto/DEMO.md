@@ -1,6 +1,6 @@
 # Guion de demo — DUCK
 
-Duración: 3 minutos. Se enseña el repositorio real, no una maqueta.
+Duración: 3 minutos. Se enseña el sitio publicado real, no una maqueta.
 
 | Minuto | Qué se enseña | Dónde |
 |---|---|---|
@@ -13,7 +13,7 @@ Duración: 3 minutos. Se enseña el repositorio real, no una maqueta.
 ## Qué se dice y qué no
 
 - Se dice lo que está en la ficha, con su cifra.
-- No se promete nada que no esté en el repositorio.
+- No se promete nada que no esté en el sitio publicado.
 - Si preguntan por clientes: «todavía no hay ninguno; esto es la primera oferta».
 
 ## Módulos que se pueden enseñar

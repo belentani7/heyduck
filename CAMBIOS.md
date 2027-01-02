@@ -84,4 +84,32 @@
 
 Ninguno.
 
+## Pase manual 2026-12-31 → 2027-01-02 — contrato de cabecera y manifiesto
+
+Defectos observables encontrados en el HTML que se sirve de verdad (no en
+informes): medidos página por página sobre el árbol de `main`.
+
+| # | Defecto | Evidencia | Corrección |
+|---|---|---|---|
+| 1 | 5 páginas sin `rel=manifest` | `accesibilidad`, `accessibility`, `ampliacion`, `aviso-legal`, `privacidad` | enlace añadido con ruta relativa a la página |
+| 2 | 7 páginas sin `og:image` | las mismas 5 + `magic/*` declaraban `brand/og-image.svg` **relativa** | `https://heyduck.vercel.app/brand/og-image.jpg` + `og:image:width/height/alt` (1200×630, dimensiones leídas del JPG) |
+| 3 | `og:url` ausente en 8 páginas | — | igualado a `canonical` (regla nueva lo verifica) |
+| 4 | `theme-color` contradictorio | 9 páginas declaraban `#0b0b0f` y una `#34d399`, pero `--bg` es `#0b0a09` en `assets/site.css` y en el `:root` inline | `theme-color` = fondo real de cada página |
+| 5 | Tres favicones distintos | 4 páginas con `data:` URI (punto morado), `ampliacion.html` con `favicon.svg` (marca verde), el resto con `assets/favicon.svg` | unificado en la marca de `assets/favicon.svg`, también la que declara el manifiesto |
+| 6 | Cabecera duplicada por fusión | `magic/immersive|sfx|shader.html` tenían **dos** bloques `og:` y **dos** `<link rel=icon>`; el navegador usaba el primero, un `data:` | deduplicado conservando el bloque del producto |
+| 7 | Dominio canónico partido | `docs.html` y `404.html` apuntaban a `www.belentani.es/heyduck/…` mientras 8 páginas usaban `heyduck.vercel.app` | una sola superficie canónica en las páginas desplegadas |
+| 8 | Títulos indistinguibles | `docs`, `accesibilidad`, `privacidad` tenían `<title>heyduck</title>` | títulos propios derivados de su `<h1>` |
+| 9 | El 404 se indexaba | `robots: index,follow` en `404.html` | `noindex,follow` |
+| 10 | Instalación rota bajo subruta | `start_url` y `scope` eran `/`; GitHub Pages publica en `/heyduck/` | `.` (relativo al manifiesto) + `id` explícito `heyduck` |
+
+Barrera para que no vuelva: `scripts/audit-html.mjs` ahora exige el contrato
+de cabecera (`head-*`, `og-image-absoluta`, `og-url-canonical`,
+`favicon-inline`, `theme-color-fondo`, `title-duplicado`, `canonical-origen`) y
+`tests/` lo prueba con casos deliberadamente defectuosos. `.vercelignore`
+regenerado: `brand/og-image.svg` deja de viajar al CDN porque nada lo
+referencia ya.
+
+Resultado: 45 pruebas Node, 26 pruebas Python, 76/76 comprobaciones y
+0 errores · 0 avisos en las 16 páginas del árbol.
+
 <!-- repo-forge:cambios -->

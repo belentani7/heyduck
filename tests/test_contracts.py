@@ -184,6 +184,27 @@ class DiscoveryTests(unittest.TestCase):
         for icon in manifest["icons"]:
             self.assertTrue((ROOT / icon["src"]).is_file(), f"icono inexistente: {icon['src']}")
 
+    def test_manifest_installs_under_a_subpath(self) -> None:
+        """GitHub Pages sirve el sitio bajo `/heyduck/`, Vercel bajo `/`.
+
+        Con `start_url` y `scope` absolutos la instalación abierta desde el
+        subdominio de Pages apunta a la raíz del host, que no es la aplicación.
+        """
+        manifest = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
+        for key in ("start_url", "scope"):
+            self.assertFalse(
+                manifest[key].startswith("/"),
+                f"{key} absoluto rompe la instalación bajo subruta: {manifest[key]}",
+            )
+        css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+        fondo = re.search(r"--bg:\s*(#[0-9a-fA-F]{3,6})", css)
+        self.assertIsNotNone(fondo, "site.css no declara --bg")
+        self.assertEqual(
+            manifest["theme_color"].lower(),
+            fondo.group(1).lower(),
+            "theme_color del manifiesto no coincide con el fondo real del sitio",
+        )
+
     def test_sitemap_covers_every_public_page(self) -> None:
         sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         for page in PUBLIC_PAGES:

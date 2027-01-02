@@ -1,18 +1,18 @@
 # GitHub Pages: publicar solamente las superficies del producto, no las
 # herramientas, documentación interna ni las exportaciones históricas.
 exclude:
-  - legacy
-  - scripts
-  - tests
-  - docs
-  - data
-  - locales
-  - plataforma
-  - site
-  - producto
-  - magic/data
-  - magic/plataforma
-  - magic/tests
+  - "legacy/*"
+  - "scripts/*"
+  - "tests/*"
+  - "docs/*"
+  - "data/*"
+  - "locales/*"
+  - "plataforma/*"
+  - "site/*"
+  - "producto/*"
+  - "magic/data/*"
+  - "magic/plataforma/*"
+  - "magic/tests/*"
   - magic/plugin.js
   - "magic/*.md"
   - "*.md"
